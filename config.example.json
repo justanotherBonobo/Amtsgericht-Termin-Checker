@@ -1,0 +1,36 @@
+{
+  "_comment": "Kopiere diese Datei nach config.json und trage deine Werte ein. config.json NICHT committen/teilen (enthält das Webhook-Token) und auf chmod 600 setzen.",
+
+  "agency_id": 0,
+  "agency_name": "Amtsgericht BEISPIELSTADT",
+  "service_id": 0,
+  "service_name": "ANLIEGEN",
+  "_ids_comment": "Gültige Werte: GET /api/public/de/agencies bzw. /api/public/de/services?agency_id=<id>",
+
+  "discord_webhook_url": "https://discord.com/api/webhooks/DEINE_WEBHOOK_ID/DEIN_WEBHOOK_TOKEN",
+
+  "current_appointment_date": null,
+  "_current_appointment_date_comment": "Dein bereits gebuchter Termin (JJJJ-MM-TT). Gemeldet wird jeder freie Tag davor. null = jeder freie Tag wird gemeldet. Ändert sich dieser Wert, wird state.json automatisch verworfen.",
+
+  "interval_seconds": 600,
+  "jitter_seconds": 30,
+  "_interval_comment": "600s = 10 Minuten. Nicht zu niedrig ansetzen. jitter_seconds streut den Abfragezeitpunkt zufällig.",
+
+  "renotify_after_hours": 6,
+  "_renotify_comment": "Ein bereits gemeldeter Tag, der aus der API verschwindet und wieder auftaucht, wird frühestens nach so vielen Stunden erneut gemeldet.",
+
+  "heartbeat_hours": 24,
+  "_heartbeat_comment": "Lebenszeichen per Discord, auch wenn es nichts zu melden gibt. 0 schaltet es ab. Ohne Heartbeat ist ein toter Watcher nicht von 'nichts frei' zu unterscheiden.",
+
+  "failure_alert_after": 6,
+  "_failure_alert_comment": "Nach so vielen aufeinanderfolgenden fehlgeschlagenen Abfragen wird eine Störungsmeldung geschickt.",
+
+  "webhook_max_attempts": 4,
+  "max_days_in_message": 6,
+
+  "state_file": "state.json",
+  "base_url": "https://justiztermine.nrw.de",
+  "booking_url": "https://justiztermine.nrw.de/#/date_first",
+  "request_timeout_seconds": 15,
+  "user_agent": "Mozilla/5.0 (compatible; JustiztermineWatcher/2.0; personal use)"
+}

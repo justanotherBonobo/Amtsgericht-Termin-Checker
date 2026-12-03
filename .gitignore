@@ -1,0 +1,5 @@
+config.json
+state.json
+*.tmp
+__pycache__/
+*.bak*

@@ -1,0 +1,23 @@
+[Unit]
+Description=justiztermine.nrw.de Terminwächter
+After=network-online.target
+Wants=network-online.target
+# Nie aufgeben: auch nach vielen Fehlstarts weiter neu starten.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/scripts/justiztermine-watcher
+ExecStart=/usr/bin/python3 %h/scripts/justiztermine-watcher/watch.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=30s
+TimeoutStopSec=20
+# Der Dienst braucht nur Netz und sein eigenes Verzeichnis.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=%h/scripts/justiztermine-watcher
+
+[Install]
+WantedBy=default.target
